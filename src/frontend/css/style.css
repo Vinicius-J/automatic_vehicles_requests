@@ -194,6 +194,54 @@ body {
   color: var(--text-secondary);
 }
 
+#request-result {
+  display: none;
+
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px 16px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+#request-result p {
+  margin: 0;
+  font-weight: 500;
+}
+
+#request-result.loading {
+  display: block;
+
+  color: #536477;
+  background: #f0f3f6;
+  border-color: #dce3eb;
+}
+
+#request-result.success {
+  display: block;
+
+  color: #356b4b;
+  background: #edf5ef;
+  border-color: #d3e6d8;
+}
+
+#request-result.error {
+  display: block;
+
+  color: #984747;
+  background: #f9eeee;
+  border-color: #edd4d4;
+}
+
 body::-webkit-scrollbar {
   width: 7px;
 }

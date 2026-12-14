@@ -4,12 +4,15 @@ document.querySelector("#info").textContent =
 const form = document.querySelector("#form-pedido");
 const requestResult = document.querySelector("#request-result");
 
+function showRequestResult(message, status) {
+  requestResult.className = status;
+  requestResult.querySelector("#result").textContent = message;
+}
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  requestResult.style.color = "black";
-
-  requestResult.textContent = "Vehicle request started...";
+  showRequestResult("Vehicle request started...", "loading");
 
   const body = {
     startDay: document.querySelector("#startDay").value,
@@ -25,10 +28,18 @@ form.addEventListener("submit", async (event) => {
       .value,
   };
 
-  const result = await window.backend.startVehicleRequest(body);
-
-  if (result.isSuccessful) requestResult.style.color = "green";
-  else requestResult.style.color = "red";
-
-  requestResult.innerHTML = result.message;
+  try {
+    const result = await window.backend.startVehicleRequest(body);
+    if (result.isSuccessful) {
+      showRequestResult(result.message, "success");
+    } else {
+      showRequestResult(result.message, "error");
+    }
+  } catch (err) {
+    showRequestResult(
+      "An unexpected error occurred while starting the vehicle request.",
+      "error",
+    );
+    console.error(error);
+  }
 });
