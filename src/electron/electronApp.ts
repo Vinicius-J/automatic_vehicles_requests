@@ -2,7 +2,10 @@ import { app, BrowserWindow } from "electron";
 
 import { browserConfig } from "./config/electronConfig";
 
-import { vehicleRequestIPC } from "./ipc/VehicleRequestIPC";
+import {
+  vehicleRequestIPC,
+  verifyRequestDataIPC,
+} from "./ipc/VehicleRequestIPC";
 
 class MyApp {
   private win: Electron.BrowserWindow | null;
@@ -12,13 +15,13 @@ class MyApp {
 
   async createWindow() {
     this.win = new BrowserWindow(browserConfig);
-    this.win.setMenu(null);
     this.win.loadFile("./src/frontend/views/index.html");
   }
 
   init() {
     app.whenReady().then(() => {
       this.createWindow();
+      verifyRequestDataIPC();
       vehicleRequestIPC();
       app.on("activate", () => {
         if (BrowserWindow.getAllWindows().length === 0) {
