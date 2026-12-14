@@ -17,44 +17,44 @@
     <h2>Dados do Pedido</h2>
 
     <form id="form-pedido">
-      <p>Data de início do pedido</p>
+      <label for="startDay">Data de início do pedido</label>
       <input type="date" id="startDay" name="startDay" value="2030-11-01" />
       <span>A data de início não pode ser menor que 48 horas ou maior que a data de término.</span>
 
-      <p>Data de término do pedido</p>
+      <label for="lastDay">Data de término do pedido</label>
       <input type="date" id="lastDay" name="lastDay" value="2030-11-05" />
       <span>A data de término não pode ser menor que 48 horas ou menor que a data de início.</span>
 
-      <p>Especificação do Material</p>
+      <label for="txMaterial">Especificação do Material</label>
       <textarea id="txMaterial" name="txMaterial">Especificação do Material</textarea>
       <span>O campo de expecificação da missão não pode estar vazio.</span>
 
-      <p>Hora de embarque</p>
+      <label for="itHoraEmbarque">Hora de embarque</label>
       <input type="time" id="itHoraEmbarque" name="itHoraEmbarque" value="07:00" />
       <span>O campo de não hora da missão pode estar vazio.</span>
 
-      <p>Logradouro de destino</p>
+      <label for="txLogradouroDest">Logradouro de destino</label>
       <input type="text" id="txLogradouroDest" name="txLogradouroDest" value="Logradouro de destino" />
       <span>O campo de logradouro de destino da missão não pode estar
         vazio.</span>
 
-      <p>Número</p>
+      <label for="nrLogradouroDest">Número</label>
       <input type="text" id="nrLogradouroDest" name="nrLogradouroDest" value="Número" />
       <span>O campo de número do logradouro missão não pode estar vazio.</span>
 
-      <p>Bairro</p>
+      <label for="txBairroDest">Bairro</label>
       <input type="text" id="txBairroDest" name="txBairroDest" value="Bairro" />
       <span>O campo de bairro de destino da missão não pode estar vazio.</span>
 
-      <p>Estado</p>
+      <label for="estdest">Estado</label>
       <input type="text" id="estdest" name="estdest" value="Minas Gerais" />
       <span>O campo de estado de destino missão não pode estar vazio.</span>
 
-      <p>Cidade</p>
+      <label for="ciddest">Cidade</label>
       <input type="text" id="ciddest" name="ciddest" value="Barbacena" />
       <span>O campo de cidade de destino da missão não pode estar vazio.</span>
 
-      <p>Observação da Missão</p>
+      <label for="itObservaçãoSolicMissao">Observação da Missão</label>
       <textarea id="itObservaçãoSolicMissao" name="itObservaçãoSolicMissao">Observação da Missão</textarea>
       <span>O campo de observações da missão não pode estar vazio.</span>
 
@@ -63,10 +63,6 @@
       <button id="btnSubmit" type="submit">Fazer pedido</button>
 
     </form>
-
-    <section>
-      <h4 id="request-result"></h4>
-    </section>
 
   </section>
 
