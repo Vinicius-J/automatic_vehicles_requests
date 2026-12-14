@@ -3,20 +3,18 @@ import { VehicleRequestSchema } from "../../schemas/VehicleRequestSchema";
 import { makeCreateVehicleRequestUseCase } from "../../automation/factories/makeCreateVehicleRequestUseCase";
 import { AppError } from "../../core/errors/AppError";
 
-export const vehicleRequestIPC = () =>
-  ipcMain.handle("vehicleRequestIPC", async (_, body) => {
-    const zResult = VehicleRequestSchema.safeParse(body);
-    if (!zResult.success) {
-      return {
-        isSuccessful: false,
-        message: zResult.error.issues[0].message,
-        result: null,
-      };
-    }
+export const verifyRequestDataIPC = () => {
+  ipcMain.handle("verifyRequestDataIPC", async (_, body) => {
+    const result = VehicleRequestSchema.safeParse(body);
+    return result;
+  });
+};
 
+export const vehicleRequestIPC = () =>
+  ipcMain.handle("vehicleRequestIPC", async (_, verifiedData) => {
     try {
       const vehicleRequestUseCase = makeCreateVehicleRequestUseCase();
-      const requestResult = await vehicleRequestUseCase.execute(zResult.data);
+      const requestResult = await vehicleRequestUseCase.execute(verifiedData);
       return {
         isSuccessful: true,
         message: "Solicitações enviadas com sucesso",
