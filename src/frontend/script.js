@@ -40,6 +40,6 @@ form.addEventListener("submit", async (event) => {
       "An unexpected error occurred while starting the vehicle request.",
       "error",
     );
-    console.error(error);
+    console.error(err);
   }
 });
