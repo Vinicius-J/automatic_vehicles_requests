@@ -13,65 +13,80 @@
 
 <body>
 
-  <section class="formulario">
-    <h2>Dados do Pedido</h2>
+  <main id="application">
 
-    <form id="form-pedido">
-      <label for="startDay">Data de início do pedido</label>
-      <input type="date" id="startDay" name="startDay" value="2030-11-01" />
-      <span>A data de início não pode ser menor que 48 horas ou maior que a data de término.</span>
+    <section class="formulario">
+      <h2>Dados do Pedido</h2>
 
-      <label for="lastDay">Data de término do pedido</label>
-      <input type="date" id="lastDay" name="lastDay" value="2030-11-05" />
-      <span>A data de término não pode ser menor que 48 horas ou menor que a data de início.</span>
+      <form id="form-pedido">
+        <label for="startDay">Data de início do pedido</label>
+        <input type="date" id="startDay" name="startDay" value="2030-11-01" />
+        <span>A data de início não pode ser menor que 48 horas ou maior que a data de término.</span>
 
-      <label for="txMaterial">Especificação do Material</label>
-      <textarea id="txMaterial" name="txMaterial">Especificação do Material</textarea>
-      <span>O campo de expecificação da missão não pode estar vazio.</span>
+        <label for="lastDay">Data de término do pedido</label>
+        <input type="date" id="lastDay" name="lastDay" value="2030-11-05" />
+        <span>A data de término não pode ser menor que 48 horas ou menor que a data de início.</span>
 
-      <label for="itHoraEmbarque">Hora de embarque</label>
-      <input type="time" id="itHoraEmbarque" name="itHoraEmbarque" value="07:00" />
-      <span>O campo de não hora da missão pode estar vazio.</span>
+        <label for="txMaterial">Especificação do Material</label>
+        <textarea id="txMaterial" name="txMaterial">Especificação do Material</textarea>
+        <span>O campo de expecificação da missão não pode estar vazio.</span>
 
-      <label for="txLogradouroDest">Logradouro de destino</label>
-      <input type="text" id="txLogradouroDest" name="txLogradouroDest" value="Logradouro de destino" />
-      <span>O campo de logradouro de destino da missão não pode estar
-        vazio.</span>
+        <label for="itHoraEmbarque">Hora de embarque</label>
+        <input type="time" id="itHoraEmbarque" name="itHoraEmbarque" value="07:00" />
+        <span>O campo de não hora da missão pode estar vazio.</span>
 
-      <label for="nrLogradouroDest">Número</label>
-      <input type="text" id="nrLogradouroDest" name="nrLogradouroDest" value="Número" />
-      <span>O campo de número do logradouro missão não pode estar vazio.</span>
+        <label for="txLogradouroDest">Logradouro de destino</label>
+        <input type="text" id="txLogradouroDest" name="txLogradouroDest" value="Logradouro de destino" />
+        <span>O campo de logradouro de destino da missão não pode estar
+          vazio.</span>
 
-      <label for="txBairroDest">Bairro</label>
-      <input type="text" id="txBairroDest" name="txBairroDest" value="Bairro" />
-      <span>O campo de bairro de destino da missão não pode estar vazio.</span>
+        <label for="nrLogradouroDest">Número</label>
+        <input type="text" id="nrLogradouroDest" name="nrLogradouroDest" value="Número" />
+        <span>O campo de número do logradouro missão não pode estar vazio.</span>
 
-      <label for="estdest">Estado</label>
-      <input type="text" id="estdest" name="estdest" value="Minas Gerais" />
-      <span>O campo de estado de destino missão não pode estar vazio.</span>
+        <label for="txBairroDest">Bairro</label>
+        <input type="text" id="txBairroDest" name="txBairroDest" value="Bairro" />
+        <span>O campo de bairro de destino da missão não pode estar vazio.</span>
 
-      <label for="ciddest">Cidade</label>
-      <input type="text" id="ciddest" name="ciddest" value="Barbacena" />
-      <span>O campo de cidade de destino da missão não pode estar vazio.</span>
+        <label for="estdest">Estado</label>
+        <input type="text" id="estdest" name="estdest" value="Minas Gerais" />
+        <span>O campo de estado de destino missão não pode estar vazio.</span>
 
-      <label for="itObservaçãoSolicMissao">Observação da Missão</label>
-      <textarea id="itObservaçãoSolicMissao" name="itObservaçãoSolicMissao">Observação da Missão</textarea>
-      <span>O campo de observações da missão não pode estar vazio.</span>
+        <label for="ciddest">Cidade</label>
+        <input type="text" id="ciddest" name="ciddest" value="Barbacena" />
+        <span>O campo de cidade de destino da missão não pode estar vazio.</span>
 
-      <input id="inpItNrOrdemHidden" type="hidden" name="itnrOrdem" />
-      <span>A tabela de saram deve conter 1 item no minímo.</span>
-      <button id="btnSubmit" type="submit">Fazer pedido</button>
+        <label for="itObservaçãoSolicMissao">Observação da Missão</label>
+        <textarea id="itObservaçãoSolicMissao" name="itObservaçãoSolicMissao">Observação da Missão</textarea>
+        <span>O campo de observações da missão não pode estar vazio.</span>
 
-    </form>
+        <input id="inpItNrOrdemHidden" type="hidden" name="itnrOrdem" />
+        <span>A tabela de saram deve conter 1 item no minímo.</span>
+        <button id="btnSubmit" type="submit">Fazer pedido</button>
 
-    <div id="request-result" role="status" aria-live="polite">
+      </form>
+
+    </section>
+
+    <section class="formulario" id="request-preview" hidden>
+      <h2>Dados do Pedido</h2>
+
+      <div id="preview-content"></div>
+
+      <div id="preview-actions">
+        <button id="btn-back" type="button">Voltar</button>
+        <button id="btn-confirm" type="button">Confirmar pedido</button>
+      </div>
+    </section>
+
+    <section id="request-result">
       <p id="result"></p>
-    </div>
+    </section>
 
-  </section>
+  </main>
 
-  <section>
-    <h3 id="info"></h3>
+  <section id="show-info">
+    <p id="info"></p>
   </section>
 
   <script src="../script.js"></script>

@@ -17,6 +17,10 @@
   --primary: #343a40;
   --primary-hover: #20252a;
 
+  --secondary: #e8eaed;
+  --secondary-hover: #d9dde2;
+  --secondary-text: #343a40;
+
   --danger: #b94a48;
 
   --radius: 7px;
@@ -136,7 +140,9 @@ body {
   display: block;
 }
 
-#btnSubmit {
+#btnSubmit,
+#btn-back,
+#btn-confirm {
   width: 100%;
   min-height: 42px;
 
@@ -161,43 +167,64 @@ body {
     box-shadow var(--transition);
 }
 
-#btnSubmit:hover {
+#btnSubmit:hover,
+#btn-back:hover,
+#btn-confirm:hover {
   background: var(--primary-hover);
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
 }
 
-#btnSubmit:active {
+#btnSubmit:active,
+#btn-back:active,
+#btn-confirm:active {
   transform: scale(0.99);
 }
 
-#btnSubmit:focus-visible {
+#btnSubmit:focus-visible,
+#btn-back:focus-visible,
+#btn-confirm:focus-visible {
   outline: 3px solid rgba(100, 110, 125, 0.3);
   outline-offset: 3px;
 }
 
-#btnSubmit:disabled {
+#btnSubmit:disabled,
+#btn-back:disabled,
+#btn-confirm:disabled {
   opacity: 0.55;
   cursor: not-allowed;
   box-shadow: none;
 }
 
-#info {
-  max-width: 720px;
-  margin: 14px auto 0;
+#request-preview {
+  margin-top: 18px;
+}
 
-  text-align: center;
+#preview-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
 
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
+#preview-actions button {
+  flex: 1;
+}
 
-  color: var(--text-secondary);
+#btn-back {
+  color: var(--secondary-text);
+  background: var(--secondary);
+  border: 1px solid var(--border);
+}
+
+#btn-back:hover {
+  background: var(--secondary-hover);
 }
 
 #request-result {
   display: none;
 
   width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
   margin-top: 18px;
   padding: 14px 16px;
 
@@ -240,6 +267,19 @@ body {
   color: #984747;
   background: #f9eeee;
   border-color: #edd4d4;
+}
+
+#info {
+  max-width: 720px;
+  margin: 14px auto 0;
+
+  text-align: center;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  color: var(--text-secondary);
 }
 
 body::-webkit-scrollbar {
