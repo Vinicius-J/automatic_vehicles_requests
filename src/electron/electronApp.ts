@@ -12,6 +12,7 @@ class MyApp {
 
   async createWindow() {
     this.win = new BrowserWindow(browserConfig);
+    this.win.setMenu(null);
     this.win.loadFile("./src/frontend/views/index.html");
   }
 
