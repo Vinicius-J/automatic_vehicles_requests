@@ -29,15 +29,23 @@ form.addEventListener("submit", async (event) => {
   };
 
   try {
-    const result = await window.backend.startVehicleRequest(body);
-    if (result.isSuccessful) {
-      showRequestResult(result.message, "success");
+    const verifiedData = await window.backend.verifyRequestData(body);
+    if (!verifiedData.success) {
+      return showRequestResult(verifiedData.error.issues[0].message, "error");
+    }
+
+    const resultRequest = await window.backend.startVehicleRequest(
+      verifiedData.data,
+    );
+
+    if (resultRequest.isSuccessful) {
+      showRequestResult(resultRequest.message, "success");
     } else {
-      showRequestResult(result.message, "error");
+      showRequestResult(resultRequest.message, "error");
     }
   } catch (err) {
     showRequestResult(
-      "An unexpected error occurred while starting the vehicle request.",
+      "An unexpected error occurred while starting the vehicle request: " + err,
       "error",
     );
     console.error(err);
