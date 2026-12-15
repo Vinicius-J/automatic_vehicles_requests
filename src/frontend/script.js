@@ -1,53 +1,58 @@
-document.querySelector("#info").textContent =
-  `This app is using Chrome (v${window.versions.chrome()}), Node.js (v${window.versions.node()}), and Electron (v${window.versions.electron()})`;
+import "./javascript/showInfo.js";
 
-const form = document.querySelector("#form-pedido");
-const requestResult = document.querySelector("#request-result");
+import verifyRequestData from "./javascript/verifyRequestData.js";
+import { previewRequest, showForm, showPreview } from "./javascript/preview.js";
+import showRequestResult from "./javascript/showRequestResult.js";
 
-function showRequestResult(message, status) {
-  requestResult.className = status;
-  requestResult.querySelector("#result").textContent = message;
-}
+document
+  .querySelector("#form-pedido")
+  .addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
+    showRequestResult("Solicitação de veículos iniciada...", "loading");
 
-  showRequestResult("Vehicle request started...", "loading");
+    const body = {
+      startDay: document.querySelector("#startDay").value,
+      lastDay: document.querySelector("#lastDay").value,
+      txMaterial: document.querySelector("#txMaterial").value,
+      itHoraEmbarque: document.querySelector("#itHoraEmbarque").value,
+      txLogradouroDest: document.querySelector("#txLogradouroDest").value,
+      nrLogradouroDest: document.querySelector("#nrLogradouroDest").value,
+      txBairroDest: document.querySelector("#txBairroDest").value,
+      estdest: document.querySelector("#estdest").value,
+      ciddest: document.querySelector("#ciddest").value,
+      itObservaçãoSolicMissao: document.querySelector(
+        "#itObservaçãoSolicMissao",
+      ).value,
+    };
 
-  const body = {
-    startDay: document.querySelector("#startDay").value,
-    lastDay: document.querySelector("#lastDay").value,
-    txMaterial: document.querySelector("#txMaterial").value,
-    itHoraEmbarque: document.querySelector("#itHoraEmbarque").value,
-    txLogradouroDest: document.querySelector("#txLogradouroDest").value,
-    nrLogradouroDest: document.querySelector("#nrLogradouroDest").value,
-    txBairroDest: document.querySelector("#txBairroDest").value,
-    estdest: document.querySelector("#estdest").value,
-    ciddest: document.querySelector("#ciddest").value,
-    itObservaçãoSolicMissao: document.querySelector("#itObservaçãoSolicMissao")
-      .value,
-  };
+    try {
+      const verifiedData = await verifyRequestData(body);
 
-  try {
-    const verifiedData = await window.backend.verifyRequestData(body);
-    if (!verifiedData.success) {
-      return showRequestResult(verifiedData.error.issues[0].message, "error");
+      if (!verifiedData.isSuccessful) {
+        return showRequestResult(verifiedData.message, "error");
+      }
+
+      showPreview();
+
+      showRequestResult(
+        "Aguarde enquanto a pré-vizualização está sendo criada",
+        "loading",
+      );
+
+      const preview = await previewRequest(verifiedData);
+
+      // const resultRequest = await window.backend.startVehicleRequest(
+      //   verifiedData.data,
+      // );
+
+      // if (resultRequest.isSuccessful) {
+      //   showRequestResult(resultRequest.message, "success");
+      // } else {
+      //   showRequestResult(resultRequest.message, "error");
+      // }
+    } catch (err) {
+      showRequestResult("An unexpected error occurred:" + err, "error");
+      console.error(err);
     }
-
-    const resultRequest = await window.backend.startVehicleRequest(
-      verifiedData.data,
-    );
-
-    if (resultRequest.isSuccessful) {
-      showRequestResult(resultRequest.message, "success");
-    } else {
-      showRequestResult(resultRequest.message, "error");
-    }
-  } catch (err) {
-    showRequestResult(
-      "An unexpected error occurred while starting the vehicle request: " + err,
-      "error",
-    );
-    console.error(err);
-  }
-});
+  });
