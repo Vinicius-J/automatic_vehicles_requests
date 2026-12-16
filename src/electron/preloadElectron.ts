@@ -13,7 +13,11 @@ contextBridge.exposeInMainWorld("backend", {
     return ipcRenderer.invoke("verifyRequestDataIPC", body);
   },
 
-  startVehicleRequest: (body: VehicleRequestDTO) => {
-    return ipcRenderer.invoke("vehicleRequestIPC", body);
+  previewRequestData: (verifiedData: VehicleRequestDTO) => {
+    return ipcRenderer.invoke("previewRequestDataIPC", verifiedData);
+  },
+
+  startVehicleRequest: (verifiedData: VehicleRequestDTO) => {
+    return ipcRenderer.invoke("vehicleRequestIPC", verifiedData);
   },
 });
