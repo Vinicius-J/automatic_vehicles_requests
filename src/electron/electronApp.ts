@@ -5,7 +5,7 @@ import { browserConfig } from "./config/electronConfig";
 import {
   vehicleRequestIPC,
   verifyRequestDataIPC,
-  previewRequestIPC,
+  createPreviewRequestDataIPC,
 } from "./ipc/VehicleRequestIPC";
 
 class MyApp {
@@ -23,7 +23,7 @@ class MyApp {
     app.whenReady().then(() => {
       this.createWindow();
       verifyRequestDataIPC();
-      previewRequestIPC();
+      createPreviewRequestDataIPC();
       vehicleRequestIPC();
       app.on("activate", () => {
         if (BrowserWindow.getAllWindows().length === 0) {
