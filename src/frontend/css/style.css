@@ -127,6 +127,33 @@ body {
   cursor: pointer;
 }
 
+#form-pedido input:not([type="hidden"]):disabled,
+#form-pedido textarea:disabled {
+  color: var(--text-secondary);
+  background: #e9ebee;
+
+  border-color: #d5d9de;
+
+  cursor: not-allowed;
+
+  opacity: 1;
+  box-shadow: none;
+}
+
+#form-pedido input:not([type="hidden"]):disabled:hover,
+#form-pedido textarea:disabled:hover {
+  background: #e9ebee;
+  border-color: #d5d9de;
+}
+
+#form-pedido input:not([type="hidden"]):disabled:focus,
+#form-pedido textarea:disabled:focus {
+  background: #e9ebee;
+  border-color: #d5d9de;
+  box-shadow: none;
+  outline: none;
+}
+
 #form-pedido span {
   display: none;
 
@@ -200,13 +227,17 @@ body {
 }
 
 #preview-actions {
-  display: flex;
+  display: none;
   gap: 12px;
   margin-top: 20px;
 }
 
 #preview-actions button {
   flex: 1;
+}
+
+#preview-actions.show-buttons {
+  display: flex;
 }
 
 #btn-back {
