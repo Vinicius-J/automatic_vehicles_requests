@@ -4,17 +4,17 @@ export default async function verifyRequestData(body) {
     if (!verifiedData.success) {
       return {
         isSuccessful: verifiedData.success,
-        message: "An unexpected error occurred while verifying request data",
-        result: verifiedData,
-      };
-    } else {
-      return {
-        isSuccessful: verifiedData.success,
-        message: "Success while verifying request data",
-        result: verifiedData,
+        message:
+          "An unexpected error occurred while verifying request data " +
+          verifiedData.error,
+        data: verifiedData.data,
       };
     }
+    return { ...verifiedData, isSuccessful: verifiedData.success };
   } catch (err) {
-    throw new Error(err);
+    return {
+      isSuccessful: false,
+      message: "An error occurred when create preview: " + err,
+    };
   }
 }
