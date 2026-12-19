@@ -14,7 +14,7 @@ export default async function verifyRequestData(body) {
   } catch (err) {
     return {
       isSuccessful: false,
-      message: "An error occurred when create preview: " + err,
+      message: "An error occurred when verifying the data: " + err,
     };
   }
 }
