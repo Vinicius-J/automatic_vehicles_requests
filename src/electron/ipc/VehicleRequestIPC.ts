@@ -1,14 +1,6 @@
 import { ipcMain } from "electron";
-import { VehicleRequestSchema } from "../../schemas/VehicleRequestSchema";
 import { makeCreateVehicleRequestUseCase } from "../../automation/factories/makeCreateVehicleRequestUseCase";
 import { AppError } from "../../core/errors/AppError";
-
-export const verifyRequestDataIPC = () => {
-  ipcMain.handle("verifyRequestDataIPC", async (_, body) => {
-    const result = VehicleRequestSchema.safeParse(body);
-    return result;
-  });
-};
 
 export const vehicleRequestIPC = () =>
   ipcMain.handle("vehicleRequestIPC", async (_, verifiedData) => {
