@@ -226,6 +226,132 @@ body {
   margin-top: 18px;
 }
 
+#preview-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.preview-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 14px;
+
+  background: #f7f8f9;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.summary-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.summary-card strong {
+  font-size: 23px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.preview-requests {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.preview-requests h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.requests-table {
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.request-row {
+  display: grid;
+  grid-template-columns: 0.5fr 1.2fr 1fr;
+  align-items: center;
+  gap: 12px;
+
+  padding: 11px 14px;
+
+  font-size: 13px;
+}
+
+.request-header {
+  background: #f3f4f6;
+  border-bottom: 1px solid var(--border);
+
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+#requests-list {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+#requests-list .request-row {
+  background: var(--surface);
+  border-bottom: 1px solid #eef0f2;
+
+  transition: background var(--transition);
+}
+
+#requests-list .request-row:last-child {
+  border-bottom: none;
+}
+
+#requests-list .request-row:hover {
+  background: #f7f8f9;
+}
+
+.request-sequence {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.request-date,
+.request-saram {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+#requests-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+#requests-list::-webkit-scrollbar-track {
+  background: #f7f8f9;
+}
+
+#requests-list::-webkit-scrollbar-thumb {
+  background: #c5c9cf;
+  border-radius: 10px;
+}
+
+#requests-list::-webkit-scrollbar-thumb:hover {
+  background: #969da6;
+}
+
 #preview-actions {
   display: flex;
   gap: 12px;

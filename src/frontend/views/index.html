@@ -69,14 +69,56 @@
     </section>
 
     <section class="formulario" id="request-preview" hidden>
+
       <h2>Dados do Pedido</h2>
 
-      <div id="preview-content"></div>
+      <div id="preview-content">
+
+        <div class="preview-summary">
+
+          <div class="summary-card">
+            <span class="summary-label">Total de dias</span>
+            <strong id="total-days">0</strong>
+          </div>
+
+          <div class="summary-card">
+            <span class="summary-label">Total de requisições</span>
+            <strong id="total-requests">0</strong>
+          </div>
+
+          <div class="summary-card">
+            <span class="summary-label">Total de motoristas</span>
+            <strong id="total-drivers">0</strong>
+          </div>
+
+        </div>
+
+        <div class="preview-requests">
+
+          <h3>Solicitações</h3>
+
+          <div class="requests-table">
+
+            <div class="request-row request-header">
+              <span>Nº</span>
+              <span>Data</span>
+              <span>SARAM</span>
+            </div>
+
+            <div id="requests-list">
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
 
       <div id="preview-actions">
         <button id="btn-back" type="button">Voltar</button>
         <button id="btn-confirm" type="button">Confirmar pedido</button>
       </div>
+
     </section>
 
     <section id="request-result">
