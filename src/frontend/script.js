@@ -1,2 +1,2 @@
 import "./javascript/showInfo.js";
-import "./javascript/startRequest.js";
+import "./javascript/startVehicleRequest.js";
